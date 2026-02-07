@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Play7 Wear – Premium Sports Jerseys</title>
+  <meta name="description" content="Play7 Wear – Premium sports jerseys inspired by CR7. Elevate your game, define your style." />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0d0d0d;
+      --bg-card: #171717;
+      --bg-surface: #1f1f1f;
+      --bg-surface-hover: #292929;
+      --fg: #f2f2f2;
+      --fg-muted: #999;
+      --gold: #e8a317;
+      --gold-light: #f0c04a;
+      --gold-dark: #b37d12;
+      --border: #2e2e2e;
+      --destructive: #e54545;
+      --font-display: 'Oswald', sans-serif;
+      --font-body: 'Barlow', sans-serif;
+    }
+    body { background: var(--bg); color: var(--fg); font-family: var(--font-body); line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; border: none; font-family: inherit; }
+    img { display: block; max-width: 100%; }
+
+    /* ===== UTILITIES ===== */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+    .gold-gradient-text {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light), var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .gold-gradient-bg {
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-dark));
+    }
+    .gold-gradient-bg:hover { box-shadow: 0 4px 20px -4px rgba(232, 163, 23, 0.35); }
+
+    /* ===== HEADER ===== */
+    .header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(13,13,13,0.9); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .logo {
+      font-family: var(--font-display); font-size: 1.5rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.08em;
+    }
+    .logo .seven { color: var(--gold); }
+    .nav-desktop { display: flex; gap: 32px; }
+    .nav-desktop a {
+      font-family: var(--font-display); font-size: 0.8rem;
+      text-transform: uppercase; letter-spacing: 0.15em; color: var(--fg-muted);
+      transition: color 0.3s;
+    }
+    .nav-desktop a:hover { color: var(--gold); }
+    .header-actions { display: flex; align-items: center; gap: 12px; }
+    .cart-btn {
+      position: relative; background: none; color: var(--fg);
+      padding: 8px; transition: color 0.3s;
+    }
+    .cart-btn:hover { color: var(--gold); }
+    .cart-badge {
+      position: absolute; top: -2px; right: -2px;
+      width: 20px; height: 20px; border-radius: 50%;
+      background: var(--gold); color: var(--bg);
+      font-size: 11px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .cart-badge.hidden { display: none; }
+    .hamburger { display: none; background: none; color: var(--fg); padding: 8px; }
+
+    /* Mobile nav */
+    .nav-mobile {
+      display: none; flex-direction: column; gap: 0;
+      background: var(--bg); border-bottom: 1px solid var(--border);
+    }
+    .nav-mobile.open { display: flex; }
+    .nav-mobile a {
+      font-family: var(--font-display); font-size: 0.85rem;
+      text-transform: uppercase; letter-spacing: 0.12em; color: var(--fg-muted);
+      padding: 14px 16px; transition: color 0.3s;
+    }
+    .nav-mobile a:hover { color: var(--gold); }
+
+    @media (max-width: 768px) {
+      .nav-desktop { display: none; }
+      .hamburger { display: block; }
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      background: url('cristiano.png') center/cover no-repeat;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, rgba(13,13,13,0.3), rgba(13,13,13,0.75));
+    }
+    .hero-content {
+      position: relative; z-index: 2; text-align: center;
+      padding: 0 16px; max-width: 700px;
+      animation: fadeUp 0.8s ease both;
+    }
+    .hero h1 {
+      font-family: var(--font-display); font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 12px;
+    }
+    .hero p {
+      font-size: 1.1rem; color: var(--fg-muted); max-width: 500px;
+      margin: 0 auto 32px;
+    }
+    .hero-cta {
+      display: inline-block; color: var(--bg);
+      font-family: var(--font-display); font-size: 0.85rem;
+      text-transform: uppercase; letter-spacing: 0.2em;
+      padding: 16px 40px; border-radius: 2px;
+      transition: box-shadow 0.3s;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== PRODUCTS ===== */
+    .products { padding: 80px 0; }
+    .section-header { text-align: center; margin-bottom: 48px; }
+    .section-header h2 {
+      font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 2.8rem);
+      text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px;
+    }
+    .section-header .bar { width: 64px; height: 2px; background: var(--gold); margin: 0 auto 12px; }
+    .section-header p { color: var(--fg-muted); max-width: 420px; margin: 0 auto; }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    @media (max-width: 1024px) { .product-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px)  { .product-grid { grid-template-columns: 1fr; } }
+
+    .product-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 2px; overflow: hidden;
+      transition: border-color 0.3s;
+    }
+    .product-card:hover { border-color: rgba(232,163,23,0.4); }
+    .product-img-wrap {
+      position: relative; aspect-ratio: 4/5; overflow: hidden; background: var(--bg-surface);
+    }
+    .product-img-wrap img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.5s;
+    }
+    .product-card:hover .product-img-wrap img { transform: scale(1.05); }
+    .product-badge {
+      position: absolute; top: 10px; left: 10px;
+      background: var(--gold); color: var(--bg);
+      font-family: var(--font-display); font-size: 10px;
+      text-transform: uppercase; letter-spacing: 0.15em;
+      padding: 4px 12px; border-radius: 2px;
+    }
+    .product-info { padding: 16px; }
+    .product-info h3 {
+      font-family: var(--font-display); font-size: 0.85rem;
+      text-transform: uppercase; letter-spacing: 0.06em;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      margin-bottom: 4px;
+    }
+    .product-info .price {
+      font-family: var(--font-display); font-size: 1.15rem;
+      font-weight: 700; color: var(--gold); margin-bottom: 12px;
+    }
+    .add-to-cart-btn {
+      width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px;
+      color: var(--bg); font-family: var(--font-display); font-size: 0.75rem;
+      text-transform: uppercase; letter-spacing: 0.15em;
+      padding: 12px; border-radius: 2px; transition: box-shadow 0.3s;
+    }
+
+    /* ===== CONTACT ===== */
+    .contact { padding: 80px 0; background: rgba(255,255,255,0.03); }
+    .contact-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 20px; max-width: 900px; margin: 0 auto;
+    }
+    @media (max-width: 768px) { .contact-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .contact-grid { grid-template-columns: 1fr; } }
+    .contact-card {
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      padding: 24px 16px; background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 2px; transition: border-color 0.3s;
+    }
+    .contact-card:hover { border-color: rgba(232,163,23,0.4); }
+    .contact-icon {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: rgba(232,163,23,0.1);
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.3s;
+    }
+    .contact-card:hover .contact-icon { background: rgba(232,163,23,0.2); }
+    .contact-icon svg { width: 20px; height: 20px; stroke: var(--gold); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .contact-label {
+      font-family: var(--font-display); font-size: 0.7rem;
+      text-transform: uppercase; letter-spacing: 0.15em; color: var(--fg-muted);
+    }
+    .contact-value { font-size: 0.85rem; text-align: center; }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      padding: 24px 0; border-top: 1px solid var(--border); text-align: center;
+      font-size: 0.8rem; color: var(--fg-muted);
+    }
+    .footer span { color: var(--gold); }
+
+    /* ===== CART MODAL ===== */
+    .cart-overlay {
+      display: none; position: fixed; inset: 0; z-index: 200;
+      background: rgba(13,13,13,0.6); backdrop-filter: blur(4px);
+    }
+    .cart-overlay.open { display: block; }
+    .cart-panel {
+      position: fixed; top: 0; right: 0; height: 100%; width: 100%; max-width: 420px;
+      background: var(--bg-card); border-left: 1px solid var(--border);
+      z-index: 201; display: flex; flex-direction: column;
+      transform: translateX(100%); transition: transform 0.3s ease;
+    }
+    .cart-overlay.open .cart-panel { transform: translateX(0); }
+    .cart-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 24px; border-bottom: 1px solid var(--border);
+    }
+    .cart-header h2 {
+      font-family: var(--font-display); font-size: 1.1rem;
+      text-transform: uppercase; letter-spacing: 0.1em;
+    }
+    .cart-close { background: none; color: var(--fg-muted); padding: 8px; transition: color 0.3s; }
+    .cart-close:hover { color: var(--fg); }
+    .cart-items { flex: 1; overflow-y: auto; padding: 24px; }
+    .cart-empty {
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: center; height: 100%; color: var(--fg-muted);
+      font-family: var(--font-display); text-transform: uppercase;
+      letter-spacing: 0.1em; font-size: 0.85rem;
+    }
+    .cart-item {
+      display: flex; gap: 14px; padding: 12px;
+      background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+      border-radius: 2px; margin-bottom: 12px;
+    }
+    .cart-item img { width: 72px; height: 88px; object-fit: cover; border-radius: 2px; }
+    .cart-item-info { flex: 1; min-width: 0; }
+    .cart-item-info h4 {
+      font-family: var(--font-display); font-size: 0.75rem;
+      text-transform: uppercase; letter-spacing: 0.05em;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .cart-item-info .item-price { color: var(--gold); font-family: var(--font-display); font-weight: 700; font-size: 0.9rem; margin-top: 4px; }
+    .qty-controls { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+    .qty-btn {
+      width: 28px; height: 28px; display: flex; align-items: center; justify-content: center;
+      background: var(--bg-surface); color: var(--fg); border-radius: 2px;
+      font-size: 1rem; transition: background 0.2s;
+    }
+    .qty-btn:hover { background: var(--bg-surface-hover); }
+    .qty-val { font-size: 0.85rem; width: 24px; text-align: center; }
+    .remove-btn { margin-left: auto; background: none; color: var(--fg-muted); padding: 4px; transition: color 0.3s; }
+    .remove-btn:hover { color: var(--destructive); }
+    .cart-footer { padding: 24px; border-top: 1px solid var(--border); }
+    .cart-total {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 16px;
+    }
+    .cart-total-label {
+      font-family: var(--font-display); font-size: 0.8rem;
+      text-transform: uppercase; letter-spacing: 0.12em; color: var(--fg-muted);
+    }
+    .cart-total-value { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--gold); }
+    .checkout-btn {
+      width: 100%; color: var(--bg);
+      font-family: var(--font-display); font-size: 0.8rem;
+      text-transform: uppercase; letter-spacing: 0.2em;
+      padding: 16px; border-radius: 2px; transition: box-shadow 0.3s;
+    }
+    .clear-cart-btn {
+      width: 100%; background: none; color: var(--fg-muted);
+      font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em;
+      padding: 10px; margin-top: 8px; transition: color 0.3s;
+    }
+    .clear-cart-btn:hover { color: var(--fg); }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#home" class="logo">Play<span class="seven">7</span> Wear</a>
+      <nav class="nav-desktop">
+        <a href="#home">Home</a>
+        <a href="#shop">Shop</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="cart-btn" id="openCart" aria-label="Open cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="cart-badge hidden" id="cartBadge">0</span>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="nav-mobile" id="mobileNav">
+      <a href="#home">Home</a>
+      <a href="#shop">Shop</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1>Play<span class="gold-gradient-text">7</span> Wear</h1>
+      <p>Premium sports jerseys inspired by the greatest. Elevate your game, define your style.</p>
+      <a href="#shop" class="hero-cta gold-gradient-bg">Shop Now</a>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="products" id="shop">
+    <div class="container">
+      <div class="section-header">
+        <h2>Our <span class="gold-gradient-text">Collection</span></h2>
+        <div class="bar"></div>
+        <p>Premium jerseys for champions. Each piece crafted for those who play to win.</p>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="section-header">
+        <h2>Contact <span class="gold-gradient-text">Us</span></h2>
+        <div class="bar"></div>
+        <p>Got questions? Reach out — we'd love to hear from you.</p>
+      </div>
+      <div class="contact-grid">
+        <a href="mailto:play7wear@gmail.com" class="contact-card" target="_blank">
+          <div class="contact-icon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div>
+          <span class="contact-label">Email</span>
+          <span class="contact-value">play7wear@gmail.com</span>
+        </a>
+        <a href="https://www.instagram.com/play7wear?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" class="contact-card" target="_blank" rel="noopener">
+          <div class="contact-icon"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5"/></svg></div>
+          <span class="contact-label">Instagram</span>
+          <span class="contact-value">@play7wear</span>
+        </a>
+        <a href="https://facebook.com/play7wear" class="contact-card" target="_blank" rel="noopener">
+          <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></div>
+          <span class="contact-label">Facebook</span>
+          <span class="contact-value">@play7wear</span>
+        </a>
+        <a href="tel:9155347783" class="contact-card">
+          <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+          <span class="contact-label">Phone</span>
+          <span class="contact-value">9155347783</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2025 <span>Play7 Wear</span>. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- CART MODAL -->
+  <div class="cart-overlay" id="cartOverlay">
+    <div class="cart-panel">
+      <div class="cart-header">
+        <h2>Cart (<span id="cartCount">0</span>)</h2>
+        <button class="cart-close" id="closeCart" aria-label="Close cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="cart-items" id="cartItems">
+        <div class="cart-empty">Your cart is empty</div>
+      </div>
+      <div class="cart-footer" id="cartFooter" style="display:none;">
+        <div class="cart-total">
+          <span class="cart-total-label">Total</span>
+          <span class="cart-total-value" id="cartTotal">$0.00</span>
+        </div>
+        <button class="checkout-btn gold-gradient-bg">Checkout</button>
+        <button class="clear-cart-btn" id="clearCart">Clear Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ===== PRODUCT DATA ===== */
+    const products = [
+      { id: 1, name: "CR7 World Cup Edition", price: 1500.00, image: "world.jpg?w=400&h=500&fit=crop", category: "Jerseys" },
+      { id: 2, name: "Portugal Away Kit", price: 999.00, image: "away.jpg?w=400&h=500&fit=crop", category: "Jerseys" },
+      { id: 3, name: "Al Nassr Home Jersey", price: 799.00, image: "alnasar.jpg?w=400&h=500&fit=crop", category: "Jerseys" },
+      { id: 4, name: "Real Madrid Retro Kit", price: 879.00, image: "real.jpg?w=400&h=500&fit=crop", category: "Retro" },
+      { id: 5, name: "Manchester United Legend Jersey", price: 899.00, image: "manchaster.jpg?w=400&h=500&fit=crop", category: "Retro" },
+      { id: 6, name: "Juventus Black & Gold Kit", price: 599.00, image: "juventus.jpg?w=400&h=500&fit=crop", category: "Jerseys" },
+      { id: 7, name: "CR7 Training Tracksuit", price: 2499.00, image: "track.jpg?w=400&h=500&fit=crop", category: "Training" },
+      { id: 8, name: "Portugal Home Jersey 2024", price: 922.00, image: "home.jpg?w=400&h=500&fit=crop", category: "Jerseys" },
+    ];
+
+    /* ===== STATE ===== */
+    let cart = [];
+
+    /* ===== DOM REFS ===== */
+    const productGrid = document.getElementById("productGrid");
+    const cartOverlay = document.getElementById("cartOverlay");
+    const cartItemsEl = document.getElementById("cartItems");
+    const cartBadge = document.getElementById("cartBadge");
+    const cartCount = document.getElementById("cartCount");
+    const cartTotal = document.getElementById("cartTotal");
+    const cartFooter = document.getElementById("cartFooter");
+
+    /* ===== RENDER PRODUCTS ===== */
+    function renderProducts() {
+      productGrid.innerHTML = products.map(p => `
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="${p.image}" alt="${p.name}" loading="lazy" />
+            <span class="product-badge">${p.category}</span>
+          </div>
+          <div class="product-info">
+            <h3>${p.name}</h3>
+            <p class="price">₹${p.price.toFixed(2)}</p>
+            <button class="add-to-cart-btn gold-gradient-bg" onclick="addToCart(${p.id})">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    /* ===== CART LOGIC ===== */
+    function addToCart(id) {
+      const product = products.find(p => p.id === id);
+      const existing = cart.find(item => item.id === id);
+      if (existing) { existing.qty++; } else { cart.push({ ...product, qty: 1 }); }
+      updateCart();
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(item => item.id !== id);
+      updateCart();
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) { cart = cart.filter(i => i.id !== id); }
+      updateCart();
+    }
+
+    function clearCartFn() { cart = []; updateCart(); }
+
+    function updateCart() {
+      const totalItems = cart.reduce((s, i) => s + i.qty, 0);
+      const totalPrice = cart.reduce((s, i) => s + i.price * i.qty, 0);
+
+      cartBadge.textContent = totalItems;
+      cartBadge.classList.toggle("hidden", totalItems === 0);
+      cartCount.textContent = totalItems;
+      cartTotal.textContent = "Rs" + totalPrice.toFixed(2);
+      cartFooter.style.display = cart.length ? "block" : "none";
+
+      if (cart.length === 0) {
+        cartItemsEl.innerHTML = '<div class="cart-empty">Your cart is empty</div>';
+      } else {
+        cartItemsEl.innerHTML = cart.map(item => `
+          <div class="cart-item">
+            <img src="${item.image}" alt="${item.name}" />
+            <div class="cart-item-info">
+              <h4>${item.name}</h4>
+              <p class="item-price">₹${item.price.toFixed(2)}</p>
+              <div class="qty-controls">
+                <button class="qty-btn" onclick="changeQty(${item.id}, -1)">−</button>
+                <span class="qty-val">${item.qty}</span>
+                <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+                <button class="remove-btn" onclick="removeFromCart(${item.id})" aria-label="Remove">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        `).join("");
+      }
+    }
+
+    /* ===== EVENT LISTENERS ===== */
+    document.getElementById("openCart").addEventListener("click", () => cartOverlay.classList.add("open"));
+    document.getElementById("closeCart").addEventListener("click", () => cartOverlay.classList.remove("open"));
+    cartOverlay.addEventListener("click", e => { if (e.target === cartOverlay) cartOverlay.classList.remove("open"); });
+    document.getElementById("clearCart").addEventListener("click", clearCartFn);
+
+    // Mobile menu
+    const hamburger = document.getElementById("hamburger");
+    const mobileNav = document.getElementById("mobileNav");
+    hamburger.addEventListener("click", () => mobileNav.classList.toggle("open"));
+    mobileNav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => mobileNav.classList.remove("open")));
+
+    // Init
+    renderProducts();
+  </script>
+</body>
+</html>
